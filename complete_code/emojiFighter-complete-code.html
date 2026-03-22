@@ -1,0 +1,132 @@
+ <html>
+	<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="A fun Emoji fighter game built with HTML, CSS and Javescript">
+        <meta name="author" content="Fakhar E Alam">
+        <style>
+        	body {
+            	display:flex;
+                justify-content:center;
+            }
+        	.main {
+            	display:flex;
+                justify-content:start;
+                align-items:center;
+                flex-direction:column;
+                gap:5px;
+                border: 4px solid #FF4B33;
+                border-radius:10px;
+                position: absolute;
+                width:500px;
+                height:410px;
+                margin-top:20px;
+                text-align:center;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .main:hover {
+            	transform: scale(1.005);
+                box-shadow: 0 0 5px #9B1313;
+            }
+            .main h1 {
+            	font-size:40px;
+                color: #FF4B33;
+                text-shadow: 0 0 1px #9B1313;
+            }
+            .stage-main {
+            	display:flex;
+                justify-content:space-between;
+                align-items:center;
+            	position:relative;
+                gap:20px;
+                width:450px;
+                height:150px;
+            }
+            .stage {
+            	display:flex;
+                justify-content:center;
+                align-items:center;
+                position:relative;
+                width:200px;
+                height:150px;
+                font-size:70px;
+            }
+            .stage p {
+            	transition: transform 0.4s ease;
+            }
+            .stage p:hover {
+            	transform: scale(1.2);
+            }
+            #img-vs {
+            	width:100px;
+                height:100px;
+            }
+            #pick-btn {
+            	margin-top:20px;
+            	postion:relative;
+                width:230px;
+                height:50px;
+                border: none;
+                font-size: 25px;
+                font-weight: bold;
+                color: #9B1313;
+                border-radius:5px;
+                background: #FFA500;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            #pick-btn:hover {
+            	transform: translateY(-3px);
+                box-shadow: 0 3px 3px grey;
+            }
+            #pick-btn:active {
+            	transform: translateY(3px);
+                box-shadow: 0 -1px 5px grey;
+            }
+        </style>
+    </head>
+    <body>
+    	<div class="main">
+        	<h1>Emoji<br>Fighter</h1>
+            <div class="stage-main">
+            	<div class="stage">
+                	<p id="player1"></p>
+                </div>
+                <img id="img-vs" style="display: none;" src="vs.png"></h2>
+                <div class="stage">
+                	<p id="player2"></p> 
+                </div>
+            </div>
+            <button id="pick-btn" onclick="pick()">Pick a Fighter</button>
+        </div>
+    	<script>
+        	const showPlayerOne = document.getElementById("player1")
+            const showPlayerTwo = document.getElementById("player2")
+            const pickPlayerBtn = document.getElementById("pick-btn")
+            const showImage = document.getElementById("img-vs")
+            
+        	let players = ["🐉","🐥","🐊","💩","🐺","🦖","🐙","🐦","🦀","🐝","🤖","🦍","🐸","🕷","🐆","🐬","🐯"]
+            let index = 0
+            showImage.style.display = "none";
+            
+            function pick() {
+            	
+                index1 = Math.floor(Math.random()*players.length)
+                index2 = Math.floor(Math.random()*players.length)
+                
+                if (index1 === index2) {
+                	index1 = Math.floor(Math.random()*players.length)
+                } 
+                
+                showPlayerOne.textContent = players[index1]
+                showPlayerTwo.textContent = players[index2]
+                	showImage.style.display = "block"
+                //if (showImage.style.display === "none") {
+                //	showImage.style.display = "block"; // or "inline", "inline-block", etc.
+                //} else {
+                //	showImage.style.display = "none";
+                //}
+                
+            }
+        </script>
+    </body>
+</html>
